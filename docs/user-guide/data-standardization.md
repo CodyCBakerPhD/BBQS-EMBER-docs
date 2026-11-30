@@ -141,7 +141,7 @@ myExperimentSession/
 
 ### Example 2 - Audio, video and pose-tracking in BIDS
 
-Now let's suppose we want to instead use BIDS, which would allow us to keep the original data formats for audio and video files. NWB could be used within the BIDS structure by exporting the .slp files to NWB and placing the file inside the `derivatives/` folder. NWB is preferred here over SLEAP files due to compatiblity with visualization softwares such as [Neurosift](https://nwb.org/tools/community/neurosift/).
+Now let's suppose we want to instead use BIDS, which would allow us to keep the original data formats for audio and video files. NWB could be used within the BIDS structure by exporting the .slp files to NWB and placing the file inside the `derivatives/` folder. NWB is preferred here over SLEAP files due to compatibility with visualization software such as [Neurosift](https://nwb.org/tools/community/neurosift/).
 
 ```
 myExperiment/
