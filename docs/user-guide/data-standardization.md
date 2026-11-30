@@ -84,7 +84,7 @@ myExperimentSession/
 ```
 
 
-Each of the audio and video files in the `split1` folder in myExperiment hold data that is continuous in time with the files of `split2`, which is continuous with `split3` and so and and so forth. Altogether, folders `split1` - `split5` constitute a single recording session. Best practices indicate that all the data should be contained inside a single NWB file.
+Each of the audio and video files in the `split1` folder in myExperiment hold data that is continuous in time with the files of `split2`, which is continuous with `split3` and so forth. Altogether, folders `split1` - `split5` constitute a single recording session. Best practices indicate that all the data should be contained inside a single NWB file.
 
 To make it easier for a secondary user to parse the data, then, we will concatenate all video files together, all audio files together, and all pose data together within the single NWB file. The concatenated video file will be referenced externally, and audio files will be represented with `ndx-sound`, an NWB extension for audio data. 
 
@@ -139,7 +139,7 @@ myExperimentSession/
 
 ### Example 2 - Audio, video and pose-tracking in BIDS
 
-Now let's suppose we want to instead use BIDS, which would allow us to keep the original data formats for audio and video files. The SLEAP Data would need to be exported into a csv and transformed according to the `motion` modality within BIDS.
+Now let's suppose we want to instead use BIDS, which would allow us to keep the original data formats for audio and video files. The SLEAP Data would need to be exported into a `.tsv` table and transformed according to the `motion` modality within BIDS.
 
 The BIDS layout would look like: 
 
@@ -199,7 +199,7 @@ myExperiment/
 
 ### Example 3 - Multiple animals interacting
 
-Expanding on Examples 1 and 2, now there are two animals in the cage. For this example, the NWB extension for handling data that represents multiple subjects at the same time should be used. Thus, the audio and video, which now capture two animals at once, will be placed into `ndx-multisubjects`, while the individual pose-tracking information will be placed into each animal's individual NWB file.
+Expanding on Examples 1 and 2, now there are two animals in the field of view. For this example, the NWB extension for handling data that represents multiple subjects at the same time should be used. Thus, the audio and video, which now capture two animals at once, will be placed into `ndx-multisubjects`, while the individual pose-tracking information will be placed into each animal's individual NWB file.
 
 The grouped NWB file will look like:
 
@@ -284,7 +284,7 @@ If there are multiple sessions, then each session's NWB file should be within th
 
 ### Example 1 - iEEG and motion in NWB
 
-Here, iEEG and motion data are stored in a single .mat file per participant: 
+Here, let's suppose the original data consists of iEEG and motion data stored in a single .mat file per participant: 
 
 ```
 experiment.mat
@@ -318,7 +318,7 @@ experiment.mat
         └── RightAnkle_Z
 ```
 
-This data is transformed into appropriate containers within a single NWB file, producing a standardized result that can be loaded with other tools and processing scripts:
+This data is transformed into appropriate neurodata types within a single NWB file, producing a standardized result that can be loaded with other tools and processing scripts:
 
 ```
 sub-01_ses-01.nwb
