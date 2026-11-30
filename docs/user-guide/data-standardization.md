@@ -18,7 +18,7 @@ Many of these above nuances can impact the logistical details of how data is pac
 You can see an example of reproducing analysis (figures) at [Example Standardization and Reproducibility](../example-standardization-and-reproducibility/Suthana_Zenodo.md) using data that was originally in .mat files and converted into NWB.
 
 ???+ info "Relevant Standards"
-    Before formatting your dataset, familiarize yourself with the standards supported by the BBQS Program and the EMBER archive (defined by the BBQS DCAIC Data Standards Working Group) using the [BBQS standardization document](ttps://docs.google.com/document/d/1vIJ01La9G76FfGywS3IbG4o1GR4qquS31MoJ2B4_4os/edit?usp=sharing).
+    Before formatting your dataset, familiarize yourself with the standards supported by the BBQS Program and the EMBER archive (defined by the BBQS DCAIC Data Standards Working Group) using the [BBQS standardization document](https://docs.google.com/document/d/1vIJ01La9G76FfGywS3IbG4o1GR4qquS31MoJ2B4_4os/edit?usp=sharing).
 
 
     A quick summary relevant to common data modalities is outlined below:
@@ -50,7 +50,7 @@ You can see an example of reproducing analysis (figures) at [Example Standardiza
 
 ### Example 1 - Audio, Video, and pose estimation (SLEAP) in NWB
 
-Let's suppose the original data is a single animal in cage with one camera and two microphones. The long recording session is split up into separate folders, containing five-minute splits:
+Let's suppose the original data is from an experiment consisting of a single animal in a cage recorded with one camera and two microphones. The long recording session is split up into separate folders, containing five-minute splits:
 
 ```
 myExperimentSession/
@@ -86,7 +86,7 @@ myExperimentSession/
 
 Each of the audio and video files in the `split1` folder in myExperiment hold data that is continuous in time with the files of `split2`, which is continuous with `split3` and so forth. Altogether, folders `split1` - `split5` constitute a single recording session. Best practices indicate that all the data should be contained inside a single NWB file.
 
-To make it easier for a secondary user to parse the data, then, we will concatenate all video files together, all audio files together, and all pose data together within the single NWB file. The concatenated video file will be referenced externally, and audio files will be represented with `ndx-sound`, an NWB extension for audio data. 
+To make it easier for a secondary user to parse the data, we will concatenate all audio and pose files into a single NWB file that also contains structured links to the video. We will also concatenate the video files, which will be referenced externally (see [Best Practice: External Mode for details](https://nwbinspector.readthedocs.io/en/dev/best_practices/image_series.html#use-external-mode-for-videos-of-animals)). Audio files will be represented with [`ndx-sound`](https://github.com/catalystneuro/ndx-sound), an NWB extension for audio data.  
 
 The resulting NWB structure for the single file then looks like:
 
@@ -139,35 +139,7 @@ myExperimentSession/
 
 ### Example 2 - Audio, video and pose-tracking in BIDS
 
-Now let's suppose we want to instead use BIDS, which would allow us to keep the original data formats for audio and video files. The SLEAP Data would need to be exported into a `.tsv` table and transformed according to the `motion` modality within BIDS.
-
-The BIDS layout would look like: 
-
-```
-myExperiment/
-│
-├── dataset_description.json
-├── participants.tsv
-│
-└── sub-01/
-    └── ses-01/
-        │
-        ├── beh/
-        │   ├── sub-01_ses-01_task-free_audio.wav
-        │   ├── sub-01_ses-01_task-free_audio.json
-        │   │
-        │   ├── sub-01_ses-01_task-free_video.mp4
-        │   └── sub-01_ses-01_task-free_video.json
-        │
-        └── motion/
-            ├── sub-01_ses-01_task-free_tracksys-camera_motion.tsv
-            ├── sub-01_ses-01_task-free_tracksys-camera_motion.json
-            └── sub-01_ses-01_task-free_tracksys-camera_channels.tsv
-```
-
-where `audio.wav` and `video.mp4` are the concatenated audio and video respectively from folders 1 - 5. The `_motion.tsv` contains time-series information of tracked body-part coordinates from the complete recording. `_channels.tsv` describes the tracked coordinate channels such as nose X, nose Y, etc.
-
-Alternatively, NWB could be used within the BIDS structure by exporting the .slp files to NWB and placing the file inside the `derivatives/` folder.
+Now let's suppose we want to instead use BIDS, which would allow us to keep the original data formats for audio and video files. NWB could be used within the BIDS structure by exporting the .slp files to NWB and placing the file inside the `derivatives/` folder. NWB is preferred here over SLEAP files due to compatiblity with visualization softwares such as [Neurosift](https://nwb.org/tools/community/neurosift/).
 
 ```
 myExperiment/
@@ -196,6 +168,37 @@ myExperiment/
                
 ```
 
+where `audio.wav` and `video.mp4` are the concatenated audio and video respectively from folders 1 - 5.
+
+If the pose data uses marker-based tracking instead of a pose estimation pipeline, then that data would need to be exported into a `.tsv` table and transformed according to the `motion` modality within BIDS.
+
+That layout would look like: 
+
+```
+myExperiment/
+│
+├── dataset_description.json
+├── participants.tsv
+│
+└── sub-01/
+    └── ses-01/
+        │
+        ├── beh/
+        │   ├── sub-01_ses-01_task-free_audio.wav
+        │   ├── sub-01_ses-01_task-free_audio.json
+        │   │
+        │   ├── sub-01_ses-01_task-free_video.mp4
+        │   └── sub-01_ses-01_task-free_video.json
+        │
+        └── motion/
+            ├── sub-01_ses-01_task-free_tracksys-camera_motion.tsv
+            ├── sub-01_ses-01_task-free_tracksys-camera_motion.json
+            └── sub-01_ses-01_task-free_tracksys-camera_channels.tsv
+```
+
+The `_motion.tsv` contains time-series information of tracked body-part coordinates from the complete recording. `_channels.tsv` describes the tracked coordinate channels such as nose X, nose Y, etc.
+
+This set of examples shows that there are multiple accepted ways to convert unstandardized data into NWB, BIDS, or a hybrid combination. Refer back to the [Standardization Overview](standardizing-EMBERDANDI.md) when deciding which standard(s) might be most appropriate for your dataset. 
 
 ### Example 3 - Multiple animals interacting
 
