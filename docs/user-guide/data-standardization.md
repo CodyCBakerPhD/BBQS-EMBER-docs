@@ -129,6 +129,8 @@ myExperimentSession.nwb
         └── subject_id
 ```
 
+The `acquisition` top-level group is mean to store raw data that comes directly from each sensor. The `processing` top-level group stores intermediate or preprocessed data that is generated from raw signals. In this case, the pose estimation data is generated from the raw video data via SLEAP.
+
 The resulting file directory would then be:
 
 ```
